@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Установка — Reshka</title>
+<meta name="description" content="Как установить Reshka в Chrome и Яндекс Браузер: пять шагов, около минуты.">
+<link rel="canonical" href="https://ayeepat.github.io/reshka/install/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reshka">
+<meta property="og:url" content="https://ayeepat.github.io/reshka/install/">
+<meta property="og:title" content="Установка — Reshka">
+<meta property="og:description" content="Как установить Reshka в Chrome и Яндекс Браузер: пять шагов, около минуты.">
+<meta property="og:image" content="https://ayeepat.github.io/reshka/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module" src="../js/main.js"></script>
+</head>
+<body class="is-booting " data-store="">
+
+<div class="field" aria-hidden="true">
+  <div class="field-layer"><canvas id="field"></canvas><div class="field-grid"></div></div>
+</div>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="../" aria-label="Reshka — на главную"><svg class="brand-mark" viewBox="0 0 8 11" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h6v1H1zM0 2h3v1H0zM5 2h3v1H5zM0 3h2v1H0zM6 3h2v1H6zM5 4h3v1H5zM4 5h3v1H4zM3 6h3v1H3zM3 7h2v1H3zM3 9h2v2H3z"/></svg><span>Reshka</span></a>
+  <nav class="menu" id="menu" aria-label="Разделы">
+    <a href="../how/">Как работает</a>
+    <a href="../install/" aria-current="page">Установка</a>
+    <a href="../faq/">Вопросы</a>
+    <a class="btn menu-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
+  </nav>
+  <a class="btn btn-sm nav-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+  <section class="page-head wrap">
+    <h1 class="page-title">Установка</h1>
+    <p class="page-sub">Около минуты в Chrome или Яндекс Браузере на компьютере.</p>
+    <div class="phone-note" id="phoneNote" hidden>
+      <p>Reshka ставится в браузер на компьютере. Отправьте себе ссылку и откройте её там.</p>
+      <button class="btn btn-sm" type="button" id="shareLink"><span>Отправить ссылку</span></button>
+    </div>
+  </section>
+
+  <section class="install wrap" aria-label="Шаги установки">
+    <div class="seg seg-browser" role="tablist" aria-label="Браузер">
+      <button type="button" role="tab" id="tab-chrome" aria-controls="inst-chrome" aria-selected="true">Google Chrome</button>
+      <button type="button" role="tab" id="tab-yandex" aria-controls="inst-yandex" aria-selected="false">Яндекс Браузер</button>
+    </div>
+    <ol class="inst-steps" id="inst-chrome" role="tabpanel" aria-labelledby="tab-chrome">
+      <li><span class="inst-n pix" aria-hidden="true">1</span><div class="inst-body"><h2>Откройте Reshka в Chrome Web Store</h2><p>Откроется страница расширения в официальном магазине Google.</p><a class="btn" href="#" data-store-link><span>Открыть Chrome Web Store</span></a></div></li>
+      <li><span class="inst-n pix" aria-hidden="true">2</span><div class="inst-body"><h2>Нажмите «Установить»</h2><p>И подтвердите в окошке: «Установить расширение».</p></div><figure class="mock mock-dialog" aria-hidden="true"><p>Установить расширение «Reshka»?</p><span class="mock-btns"><i>Отмена</i><b>Установить расширение</b></span></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">3</span><div class="inst-body"><h2>Откройте расширение</h2><p>Нажмите на пазл справа от адресной строки и выберите Reshka.</p></div><figure class="mock mock-toolbar" aria-hidden="true"><span class="mt-url">onlinetestpad.com</span><svg class="mt-puzzle" viewBox="0 0 24 24"><path d="M10 3a2 2 0 0 1 4 0v1h4a1 1 0 0 1 1 1v4h1a2 2 0 0 1 0 4h-1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4H4a2 2 0 0 1 0-4h1V5a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="mt-menu"><span class="mt-item">Reshka</span></span></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">4</span><div class="inst-body"><h2>Введите пароль</h2><p>Он приходит после оплаты подписки. Нажмите «Открыть» — это нужно один раз на компьютере.</p></div><figure class="mock mock-popup" aria-hidden="true"><p class="mp-title">Reshka</p><label>Пароль</label><span class="mp-field">••••••••••••</span><span class="mp-check"><i></i>Запомнить на этом компьютере</span><b class="mp-btn">Открыть</b></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">5</span><div class="inst-body"><h2>Откройте тест и нажмите <span class="combo"><kbd data-key="ctrl">Ctrl</kbd><i>+</i><kbd data-key="shift">Shift</kbd><i>+</i><kbd data-key="9">9</kbd></span></h2><p>Панель Reshka появится рядом с вопросом. На Mac вместо Ctrl — Control.</p></div></li>
+    </ol>
+    <ol class="inst-steps" id="inst-yandex" role="tabpanel" aria-labelledby="tab-yandex" hidden>
+      <li><span class="inst-n pix" aria-hidden="true">1</span><div class="inst-body"><h2>Откройте Reshka в Chrome Web Store</h2><p>Яндекс Браузер ставит расширения оттуда же.</p><a class="btn" href="#" data-store-link><span>Открыть Chrome Web Store</span></a></div></li>
+      <li><span class="inst-n pix" aria-hidden="true">2</span><div class="inst-body"><h2>Нажмите «Установить»</h2><p>И подтвердите в окошке: «Установить расширение».</p></div><figure class="mock mock-dialog" aria-hidden="true"><p>Установить расширение «Reshka»?</p><span class="mock-btns"><i>Отмена</i><b>Установить расширение</b></span></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">3</span><div class="inst-body"><h2>Найдите значок</h2><p>Он появится справа от адресной строки. Все расширения — в меню ≡ → «Дополнения».</p></div><figure class="mock mock-toolbar" aria-hidden="true"><span class="mt-url">onlinetestpad.com</span><span class="mt-burger">≡</span><span class="mt-menu"><span>Дополнения</span></span></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">4</span><div class="inst-body"><h2>Введите пароль</h2><p>Он приходит после оплаты подписки. Нажмите «Открыть» — это нужно один раз на компьютере.</p></div><figure class="mock mock-popup" aria-hidden="true"><p class="mp-title">Reshka</p><label>Пароль</label><span class="mp-field">••••••••••••</span><span class="mp-check"><i></i>Запомнить на этом компьютере</span><b class="mp-btn">Открыть</b></figure></li>
+      <li><span class="inst-n pix" aria-hidden="true">5</span><div class="inst-body"><h2>Откройте тест и нажмите <span class="combo"><kbd data-key="ctrl">Ctrl</kbd><i>+</i><kbd data-key="shift">Shift</kbd><i>+</i><kbd data-key="9">9</kbd></span></h2><p>Панель Reshka появится рядом с вопросом. На Mac вместо Ctrl — Control.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<section class="band">
+  <div class="wrap band-inner">
+    <div>
+      <h2>Ещё нет пароля?</h2>
+      <p>Он приходит сразу после оплаты подписки.</p>
+    </div>
+    <div class="band-actions"><a class="btn" href="../pricing/"><span>Выбрать тариф</span></a></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 8 11" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h6v1H1zM0 2h3v1H0zM5 2h3v1H5zM0 3h2v1H0zM6 3h2v1H6zM5 4h3v1H5zM4 5h3v1H4zM3 6h3v1H3zM3 7h2v1H3zM3 9h2v2H3z"/></svg><span>Reshka</span></a>
+      <p>Авторешатель тестов OnlineTestPad для Chrome и Яндекс Браузера.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Разделы в подвале"><a href="../how/">Как работает</a><a href="../install/">Установка</a><a href="../faq/">Вопросы</a><a href="../pricing/">Тарифы</a></nav>
+  </div>
+  <p class="wrap foot-base">© 2026 Reshka</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
