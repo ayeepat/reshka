@@ -159,9 +159,8 @@ export async function createKeys(canvas, {onCombo, hint} = {}) {
     else { c.from = performance.now(); c.to = c.from + 160; }
   });
 
-  const idle = matchMedia('(hover: none)').matches ? 'Коснитесь «9» — вопрос решится' : 'Ctrl + Shift + 9 — или кликните «9»';
-  if (hint) hint.textContent = idle;
-  let visible = false, flash = 0, prev = performance.now();
+  const idle = hint?.textContent;   // the page's guide owns this line; it is only borrowed after an answer
+  let visible = false, flash = 0, guiding = false, prev = performance.now();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, {rootMargin: '120px'}).observe(canvas);
 
   function frame(now) {
@@ -177,7 +176,9 @@ export async function createKeys(canvas, {onCombo, hint} = {}) {
       c.v *= Math.pow(.0009, dt);
       c.y += c.v * dt;
       c.cap.position.y = c.y;
-      if (c.accent) c.mat.emissiveIntensity = flash * .55;
+      // while guiding, Ctrl, Shift and 9 breathe green; after an answer the 9 flashes
+      const pulse = guiding && c.id !== '8' ? (c.accent ? .12 : .1) + Math.sin(now / 220) * (c.accent ? .08 : .07) : 0;
+      c.mat.emissiveIntensity = Math.max(pulse, c.accent ? flash * .55 : 0);
     }
     flash = Math.max(0, flash - dt * .8);
     glow.intensity = flash * 30;
@@ -201,9 +202,10 @@ export async function createKeys(canvas, {onCombo, hint} = {}) {
       if (fromClick) setTimeout(() => onCombo?.(digit === '9' ? 'solve' : 'toggle'), 260);
     },
     /** The answer is in: the "9" cap lights up green for a moment. */
+    guide(on) { guiding = on; },
     lit() {
       flash = 1;
-      if (hint) { hint.textContent = 'Сработало: ответ отмечен'; hint.classList.add('is-hit'); clearTimeout(api._h); api._h = setTimeout(() => { hint.textContent = idle; hint.classList.remove('is-hit'); }, 2600); }
+      if (hint) { hint.textContent = 'Сработало: ответ отмечен'; hint.classList.add('is-hit'); clearTimeout(api._h); api._h = setTimeout(() => { hint.classList.remove('is-hit'); hint.textContent = hint.classList.contains('is-go') ? 'Или нажмите Ctrl + Shift + 9 на своей клавиатуре' : idle; }, 2600); }
     },
   };
   return api;

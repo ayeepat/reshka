@@ -16,18 +16,20 @@ const QUESTIONS = [
 const FIRST = 'Sol', SECOND = 'Flash';
 const secs = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' с';
 
-export function createDemo({onEvent = () => {}} = {}) {
-  const $ = id => document.getElementById(id);
-  const qEl = $('otpQ'), aEl = $('otpA'), next = $('otpNext');
-  const num = $('otpNum'), bar = $('otpBar'), count = $('otpCount');
-  const pp = $('pp'), eye = $('ppEye'), go = $('ppGo'), out = $('ppOut');
-  const led = $('demoLed'), stateEl = $('demoState'), timeEl = $('demoTime');
+export function createDemo(root, {onEvent = () => {}} = {}) {
+  const $ = name => root.querySelector(`[data-el="${name}"]`);
+  const qEl = $('q'), aEl = $('answers'), next = $('next');
+  const num = $('num'), bar = $('bar'), count = $('count');
+  const pp = $('pp'), eye = $('eye'), go = $('go'), out = $('out');
+  const led = $('led'), stateEl = $('state'), timeEl = $('time');
   const modeBtns = [...document.querySelectorAll('[data-mode]')];
 
+  const uid = Math.random().toString(36).slice(2, 7);
   let index = 0, state = 'idle', duo = false, reveal = false, view = 0;
   let result = null, run = 0, ticker = 0, started = 0;
 
   function status(text, kind = '', time = '') {
+    if (!stateEl) return;
     stateEl.textContent = text;
     led.className = 'led' + (kind ? ' is-' + kind : '');
     timeEl.textContent = time;
@@ -43,7 +45,7 @@ export function createDemo({onEvent = () => {}} = {}) {
       Q.options.forEach((o, i) => {
         const label = document.createElement('label');
         label.className = 'opt';
-        label.innerHTML = `<input type="${Q.type === 'radio' ? 'radio' : 'checkbox'}" name="otp" value="${i}"><span class="ind ${Q.type === 'radio' ? 'rb' : 'cb'}"></span><span></span>`;
+        label.innerHTML = `<input type="${Q.type === 'radio' ? 'radio' : 'checkbox'}" name="otp-${uid}" value="${i}"><span class="ind ${Q.type === 'radio' ? 'rb' : 'cb'}"></span><span></span>`;
         label.lastChild.textContent = o;
         label.firstChild.addEventListener('change', syncOptions);
         aEl.append(label);
@@ -123,7 +125,7 @@ export function createDemo({onEvent = () => {}} = {}) {
     renderPanel();
     onEvent('solve');
     clearInterval(ticker);
-    ticker = setInterval(() => { timeEl.textContent = secs(performance.now() - started); }, 100);
+    if (timeEl) ticker = setInterval(() => { timeEl.textContent = secs(performance.now() - started); }, 100);
     const mine = ++run;
     setTimeout(() => {
       if (mine !== run) return;
@@ -185,5 +187,7 @@ export function createDemo({onEvent = () => {}} = {}) {
     },
     get hidden() { return pp.classList.contains('is-hidden'); },
     get solved() { return !!result; },
+    get state() { return state === 'solved' && reveal ? 'revealed' : state; },
+    el: {go, eye, next, pp, answers: aEl},
   };
 }
