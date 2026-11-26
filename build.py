@@ -134,7 +134,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}">{MARK}<span>Reshka</span></a>
-      <p>Авторешатель тестов OnlineTestPad для Chrome и Яндекс Браузера.</p>
+      <p>Тесты OnlineTestPad решаются сами. Расширение для Chrome и Яндекс Браузера.</p>
     </div>
     <nav class="foot-nav" aria-label="Разделы в подвале">{foot_links}</nav>
   </div>
@@ -152,13 +152,13 @@ def page(path, title, desc, body, cta=None, body_class=''):
 
 
 # ───────────── home: a recorded run of the panel, then what it can do ─────────────
-page('', 'Reshka — авторешатель тестов OnlineTestPad',
+page('', 'Reshka — тесты OnlineTestPad решаются сами',
      'Расширение для Chrome и Яндекс Браузера. Нажмите Ctrl+Shift+9 на вопросе OnlineTestPad — Reshka отметит ответ и покажет решение.',
      body_class='is-home', body=f'''
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title reveal">Авторешатель тестов OnlineTestPad</h1>
+        <h1 id="hero-title" class="hero-title reveal">Тесты OnlineTestPad решаются сами</h1>
         <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
         <a class="text-link reveal" href="{{p}}pricing/">Тарифы от 390 ₽ <span aria-hidden="true">→</span></a>
       </div>

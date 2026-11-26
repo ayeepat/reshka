@@ -20,7 +20,7 @@
   --f-sans: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --f-pix: 'Tiny5', 'Geist Mono', ui-monospace, monospace;
-  --t-hero: clamp(40px, 5.6vw, 88px);
+  --t-hero: clamp(40px, 4.6vw, 76px);
   --t-page: clamp(44px, 6vw, 96px);
   --t-sec: clamp(34px, 4.2vw, 64px);
   --t-h3: clamp(20px, 1.7vw, 24px);
