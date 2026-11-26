@@ -47,20 +47,27 @@ if ($('[data-glyph]')) (async () => {
   } catch (err) { console.warn('3D is off:', err); }
 })();
 
-// ───── the way into the demo: press «?» on the panel, watch it solve, land in the demo ─────
-for (const a of document.querySelectorAll('[data-trypanel]')) a.addEventListener('click', e => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   // new tab: let the browser do it
-  e.preventDefault();
-  if (a.classList.contains('is-solving')) return;
-  a.classList.add('is-solving');
-  setTimeout(() => {
-    a.classList.add('is-done');
-    const r = a.querySelector('.tp-eye').getBoundingClientRect();
+// ───── the way into the demo: a raised button that tilts toward the cursor and sinks when pressed ─────
+for (const a of document.querySelectorAll('[data-press]')) {
+  a.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    a.style.setProperty('--ry', ((x - .5) * 14).toFixed(1) + 'deg');
+    a.style.setProperty('--rx', ((.5 - y) * 18).toFixed(1) + 'deg');
+    a.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
+    a.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+  });
+  a.addEventListener('pointerleave', () => { for (const v of ['--rx', '--ry']) a.style.removeProperty(v); });
+  a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   // new tab: let the browser do it
+    e.preventDefault();
+    a.classList.add('is-down');
+    const r = a.getBoundingClientRect();
     greenPulse({x: r.left + r.width / 2, y: r.top + r.height / 2});
-  }, 650);
-  setTimeout(() => { location.href = a.href; }, 1150);
-});
-addEventListener('pageshow', () => document.querySelectorAll('[data-trypanel]').forEach(a => a.classList.remove('is-solving', 'is-done')));
+    setTimeout(() => { location.href = a.href; }, 260);
+  });
+}
+addEventListener('pageshow', () => document.querySelectorAll('[data-press]').forEach(a => a.classList.remove('is-down')));
 
 // the hero "?" plays the product's loop, and its caption says what is happening
 function startHero(stage, createGlyph, def, el) {

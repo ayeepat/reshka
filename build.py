@@ -23,12 +23,12 @@ def combo(digit):
             f'<i>+</i><kbd data-key="{digit}">{digit}</kbd></span>')
 
 
-def try_panel(note='Бесплатно и без установки — прямо на сайте'):
-    """The way into the demo: the extension's own panel, with «?» waiting to be pressed."""
-    return (f'<div class="try"><a class="try-panel" href="{{p}}how/" data-trypanel>'
-            f'<span class="tp-card" aria-hidden="true"><span class="tp-lbl">Демо</span><span class="tp-eye">{EYE}</span><span class="tp-go">?</span></span>'
-            f'<span class="tp-tip">Нажмите «?» — попробуйте демо</span></a>'
-            f'<p class="try-note">{note}</p></div>')
+def try_press():
+    """The way into the demo: a raised green key-like button, with a small sign that says to press it."""
+    return ('<div class="try"><a class="press" href="{p}how/" data-press>'
+            '<span class="press-edge" aria-hidden="true"></span>'
+            '<span class="press-face">Попробовать демо <i aria-hidden="true">→</i></span></a>'
+            '<span class="press-tip" aria-hidden="true">Нажмите — бесплатно и без установки</span></div>')
 
 
 def head_art(glyph):
@@ -84,7 +84,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
     if cta:
         head, text, action, more = cta
         if action == 'try':
-            act = try_panel()
+            act = try_press()
         else:
             label, href = action
             extra = f'<a class="text-link" href="{p}{more[1]}">{more[0]} <span aria-hidden="true">→</span></a>' if more else ''
@@ -179,7 +179,7 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title reveal">Тесты OnlineTestPad решаются сами</h1>
         <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
-        <div class="reveal">{try_panel()}</div>
+        <div class="reveal">{try_press()}</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-art-3d" data-glyph="hero"></div>
