@@ -34,29 +34,39 @@ function say(text) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2800);
 }
 
-// ───── home: the sculpture ─────
+// ───── faq: the "?" sculpture ─────
 let voxels = null;
 if ($('#voxels')) {
   import('./voxel.js')
     .then(({createVoxels}) => { voxels = createVoxels($('#voxels'), {onAnswer: greenPulse, caption: $('#heroState')}); })
-    .catch(err => { console.warn('3D hero is off:', err); $('#voxels').remove(); $('#heroState')?.remove(); });
+    .catch(err => { console.warn('3D is off:', err); $('.faq-art')?.remove(); });
 }
 
-// ───── how: the practice test, the tutorial, and the keyboard under it ─────
+// ───── home: the practice test playing itself ─────
+if ($('[data-player]')) {
+  const [{createDemo}, {createPlayer}] = await Promise.all([import('./demo.js'), import('./player.js')]);
+  const root = $('[data-player]');
+  let player = null;
+  const demo = createDemo(root, {onEvent(name, p) { if (name === 'answer') greenPulse(p); player?.event(name); }});
+  player = createPlayer(root, demo);
+}
+
+// ───── how: the practice test with light hints, and the keyboard under it ─────
 let demo = null, keys = null;
-if ($('#pp')) {
-  const [{createDemo}, {createTour}] = await Promise.all([import('./demo.js'), import('./tour.js')]);
-  let tour = null;
-  demo = createDemo({onEvent(name, p) {
+if ($('[data-demo]')) {
+  const [{createDemo}, {createGuide}] = await Promise.all([import('./demo.js'), import('./guide.js')]);
+  const root = $('[data-demo]');
+  let guide = null;
+  demo = createDemo(root, {onEvent(name, p) {
     if (name === 'answer') { greenPulse(p); keys?.lit(); }
-    tour?.event(name);
+    guide?.event(name);
   }});
-  tour = createTour(demo);
+  guide = createGuide(root, demo);
   // the 3D keys only where there is a keyboard and room for them
   if (matchMedia('(min-width: 1080px) and (hover: hover)').matches) {
     import('./keys.js')
       .then(({createKeys}) => createKeys($('#keycaps'), {onCombo: run, hint: $('#keysHint')}))
-      .then(k => { keys = k; })
+      .then(k => { keys = k; guide.attachKeys(k); })
       .catch(err => { console.warn('3D keys are off:', err); $('.keys-stage').hidden = true; });
   }
 }

@@ -1,4 +1,4 @@
-// Home hero: the extension's "?" button as a sculpture of cubes. It plays the product's loop
+// The extension's "?" button as a sculpture of cubes (on the FAQ page). It plays the product's loop
 // in place, where it can be watched: a question waits, Reshka thinks, every cube flies to its
 // spot in a "✓" that turns green (the answer is in), then the next question arrives.
 // Ctrl+Shift+9 or a click on the sculpture starts a solve right away.
@@ -149,10 +149,9 @@ export function createVoxels(canvas, {onAnswer, caption} = {}) {
     // place the sculpture in screen pixels (the hero can be taller than the window), then convert
     const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visW = visH * camera.aspect;
-    const screen = Math.min(innerHeight, height);
-    const wide = width > 860 && width / screen > 1.15;
-    center = {x: wide ? width * .72 : width / 2, y: wide ? screen * .42 : screen * .25};
-    glyphPx = wide ? Math.min(screen * .56, width * .28) : Math.min(screen * .27, width * .46);
+    // centered in its own box, with room for the caption underneath
+    center = {x: width / 2, y: height * .42};
+    glyphPx = Math.min(height * .6, width * .5);
     group.position.set((center.x / width - .5) * visW, (.5 - center.y / height) * visH, 0);
     baseScale = glyphPx / height * visH / GLYPH_H;
     if (caption) {

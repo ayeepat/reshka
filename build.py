@@ -11,11 +11,54 @@ STORE_URL = ''                                 # the Chrome Web Store listing, o
 MARK = ('<svg class="brand-mark" viewBox="0 0 8 11" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h6v1H1zM0 2h3v1H0zM5 '
         '2h3v1H5zM0 3h2v1H0zM6 3h2v1H6zM5 4h3v1H5zM4 5h3v1H4zM3 6h3v1H3zM3 7h2v1H3zM3 9h2v2H3z"/></svg>')
 NAV = [('how/', 'Как работает'), ('install/', 'Установка'), ('faq/', 'Вопросы')]
+EYE = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" '
+       'stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>'
+       '<circle cx="12" cy="12" r="3"/></svg>')
+CURSOR = ('<span class="cursor" data-el="cursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.3 '
+          '3.2 7.3 3.3-1.4-3.2-7.2H16z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></span>')
 
 
 def combo(digit):
     return (f'<span class="combo"><kbd data-key="ctrl">Ctrl</kbd><i>+</i><kbd data-key="shift">Shift</kbd>'
             f'<i>+</i><kbd data-key="{digit}">{digit}</kbd></span>')
+
+
+def mock_test(player=False):
+    """The practice test page with the extension's panel on its ad block."""
+    return f'''<div class="browser" data-el="browser">
+        <div class="browser-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>onlinetestpad.com/ru/testview/…</span>
+        </div>
+        <div class="otp">
+          <div class="otp-main">
+            <div class="otp-progress">
+              <span class="otp-num" data-el="num">3</span>
+              <span class="otp-bar"><i data-el="bar"></i></span>
+              <span class="otp-count" data-el="count">3 из 12</span>
+            </div>
+            <div class="otp-card">
+              <p class="otp-q" data-el="q">Сколько единиц в двоичной записи числа 113?</p>
+              <div class="otp-answers" data-el="answers"></div>
+            </div>
+          </div>
+          <button class="otp-next" data-el="next" type="button">Далее</button>
+          <div class="otp-ads" aria-hidden="true">
+            <div class="otp-ad"><span class="otp-ad-lbl">Реклама</span><span class="sk sk-img"></span><span class="sk"></span><span class="sk sk-short"></span></div>
+            <div class="otp-ad otp-ad-2"><span class="otp-ad-lbl">Реклама</span><span class="sk"></span><span class="sk sk-short"></span></div>
+          </div>
+          <div class="pp" data-el="pp">
+            <div class="pp-card">
+              <div class="pp-head">
+                <span class="pp-lbl">Реклама</span>
+                <button class="pp-eye" data-el="eye" type="button" aria-label="Показать решение" aria-expanded="false">{EYE}</button>
+                <button class="pp-go" data-el="go" type="button" aria-label="Решить вопрос">?</button>
+              </div>
+              <div class="pp-out" data-el="out" hidden></div>
+            </div>
+          </div>
+        </div>{CURSOR if player else ''}
+      </div>'''
 
 
 def page(path, title, desc, body, cta=None, body_class=''):
@@ -36,7 +79,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
       <h2>{head}</h2>
       <p>{text}</p>
     </div>
-    <div class="band-actions"><a class="btn" href="{p}{href}"><span>{label}</span></a>{extra}</div>
+    <div class="band-actions"><a class="btn btn-go" href="{p}{href}"><span>{label}</span></a>{extra}</div>
   </div>
 </section>
 '''
@@ -77,9 +120,9 @@ def page(path, title, desc, body, cta=None, body_class=''):
   <a class="brand" href="{home}" aria-label="Reshka — на главную">{MARK}<span>Reshka</span></a>
   <nav class="menu" id="menu" aria-label="Разделы">
 {links}
-    <a class="btn menu-cta" href="{p}pricing/"><span>Тарифы от 390 ₽</span></a>
+    <a class="btn btn-go menu-cta" href="{p}pricing/"><span>Тарифы от 390 ₽</span></a>
   </nav>
-  <a class="btn btn-sm nav-cta" href="{p}pricing/"{cur if path == 'pricing/' else ""}><span>Тарифы от 390 ₽</span></a>
+  <a class="btn btn-go btn-sm nav-cta" href="{p}pricing/"{cur if path == 'pricing/' else ""}><span>Тарифы от 390 ₽</span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i><i></i></button>
 </header>
 
@@ -108,32 +151,34 @@ def page(path, title, desc, body, cta=None, body_class=''):
     print('wrote', out.relative_to(ROOT))
 
 
-# ───────────── home ─────────────
+# ───────────── home: a recorded run of the panel, then what it can do ─────────────
 page('', 'Reshka — авторешатель тестов OnlineTestPad',
      'Расширение для Chrome и Яндекс Браузера. Нажмите Ctrl+Shift+9 на вопросе OnlineTestPad — Reshka отметит ответ и покажет решение.',
      body_class='is-home', body=f'''
   <section class="hero" aria-labelledby="hero-title">
-    <canvas class="voxels" id="voxels" aria-hidden="true"></canvas>
-    <p class="hero-state" id="heroState" aria-hidden="true"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
-    <div class="hero-inner wrap">
-      <h1 id="hero-title" class="hero-title reveal">Авторешатель тестов OnlineTestPad</h1>
-      <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
-      <div class="hero-actions reveal">
-        <a class="btn" href="{{p}}how/"><span>Попробовать демо</span></a>
-        <a class="text-link" href="{{p}}pricing/">Тарифы от 390 ₽ <span aria-hidden="true">→</span></a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title reveal">Авторешатель тестов OnlineTestPad</h1>
+        <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
+        <a class="text-link reveal" href="{{p}}pricing/">Тарифы от 390 ₽ <span aria-hidden="true">→</span></a>
       </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="flow-title">
-    <div class="wrap">
-      <h2 id="flow-title" class="sec-title">Три действия на&nbsp;каждом вопросе</h2>
-      <ol class="steps">
-        <li><span class="step-n pix" aria-hidden="true">1</span><h3>Откройте тест</h3><p>Любой тест на onlinetestpad.com. Панель Reshka встанет на рекламный блок рядом с вопросом.</p></li>
-        <li><span class="step-n pix" aria-hidden="true">2</span><h3>Нажмите {combo(9)}</h3><p>Или «?» на панели. Через пару секунд ответ отмечен: кружок, галочка, число или пункт списка.</p></li>
-        <li><span class="step-n pix" aria-hidden="true">3</span><h3>Проверьте и жмите «Далее»</h3><p>Решение открывается по клику на глаз. К следующему вопросу вы переходите сами.</p></li>
-      </ol>
-      <a class="text-link sec-link" href="{{p}}how/">Попробовать на демо-тесте <span aria-hidden="true">→</span></a>
+      <div class="hero-demo reveal">
+        <figure class="player" data-player>
+          <div class="player-screen" inert>
+      {mock_test(player=True)}
+          </div>
+          <figcaption class="player-steps">
+            <span data-seg="0"><i></i>Нажимаем «?»</span>
+            <span data-seg="1"><i></i>Ответ отмечен</span>
+            <span data-seg="2"><i></i>Открываем решение</span>
+            <span data-seg="3"><i></i>Жмём «Далее»</span>
+          </figcaption>
+        </figure>
+        <div class="player-cta">
+          <a class="btn btn-go" href="{{p}}how/"><span>Попробовать самому</span></a>
+          <span class="player-note">Бесплатно, прямо на сайте</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -203,106 +248,54 @@ page('', 'Reshka — авторешатель тестов OnlineTestPad',
         <a class="teaser-row" href="{{p}}pricing/"><span class="tr-name">Соло</span><span class="tr-desc">Одна модель на вопрос</span><span class="tr-price">390 ₽/мес</span></a>
         <a class="teaser-row" href="{{p}}pricing/"><span class="tr-name">Дуэт</span><span class="tr-desc">Две модели и сверка ответов</span><span class="tr-price">690 ₽/мес</span></a>
       </div>
-      <a class="btn" href="{{p}}pricing/"><span>Выбрать тариф</span></a>
+      <a class="btn btn-go" href="{{p}}pricing/"><span>Выбрать тариф</span></a>
     </div>
   </section>''')
 
-# ───────────── how: a tutorial on a practice question ─────────────
-STEPS = [
-    ('go', 'solve', 'Нажмите «?»',
-     'Он на маленькой белой карточке с подписью «Реклама» — это и есть Reshka.<span class="desk-only"> Или нажмите ' + combo(9) + '.</span>',
-     'Нажать за меня'),
-    ('answers', 'answer', 'Ответ уже в тесте',
-     'Reshka отметила вариант сама, а на значке глаза загорелась зелёная точка.', 'Сначала решить вопрос'),
-    ('eye', 'reveal', 'Откройте решение',
-     'Нажмите на глаз. Под ответом — решение в одну–три строки, чтобы быстро проверить.', 'Открыть за меня'),
-    ('next', 'next', 'Нажмите «Далее»',
-     'К следующему вопросу Reshka не переходит — это делаете вы. На следующем вопросе галочки, попробуйте ещё раз.',
-     'Нажать за меня'),
-    ('panel', 'hide', 'Спрячьте панель',
-     '<span class="desk-only">' + combo(8) + ' убирает карточку со страницы, повторное нажатие возвращает. </span>'
-     '<span class="touch-only">На компьютере это делает Ctrl + Shift + 8. </span>Решать можно и со спрятанной панелью: ответ отметится молча.',
-     'Спрятать панель'),
-    ('panel', 'duo', 'Включите Дуэт',
-     'Две модели решают один вопрос. Первый ответ вписывается, второй приходит следом: ✓ — совпал, ✗ — нет.',
-     'Включить и решить'),
-]
-step_html = []
-for n, (target, done, head, text, act) in enumerate(STEPS, 1):
-    extra = ''
-    if done == 'duo':
-        extra = ('<div class="seg" role="group" aria-label="Сколько моделей решает">'
-                 '<button type="button" aria-pressed="true" data-mode="solo">Одна модель</button>'
-                 '<button type="button" aria-pressed="false" data-mode="duo">Две модели</button></div>')
-    step_html.append(f'''      <li class="tstep" data-target="{target}" data-done="{done}">
-        <span class="tstep-n pix" aria-hidden="true">{n}</span>
-        <h2>{head}</h2>
-        <p>{text}</p>
-        {extra}
-        <div class="tstep-do"><button class="btn btn-sm btn-ghost" type="button" data-act="{done}"><span>{act}</span></button><span class="tstep-ok">Готово</span><button class="tstep-next" type="button">Дальше <span aria-hidden="true">↓</span></button></div>
-      </li>''')
-step_html = '\n'.join(step_html)
-
+# ───────────── how: try it yourself, with light hints ─────────────
 page('how/', 'Как работает — Reshka',
-     'Пройдите шесть шагов на тренировочном вопросе с панелью Reshka: так же всё работает на настоящем OnlineTestPad.',
+     'Попробуйте панель Reshka на тренировочном вопросе: «?», глаз, «Далее» — так же, как на настоящем OnlineTestPad.',
+     cta=('Понравилось?', 'Установка — около минуты. Пароль приходит после оплаты подписки.', ('Установить Reshka', 'install/'), ('Тарифы', 'pricing/')),
      body=f'''
-  <section class="page-head wrap">
-    <h1 class="page-title">Попробуйте на демо-тесте</h1>
-    <p class="page-sub">Ниже — тренировочный вопрос с панелью Reshka. Листайте шаги и повторяйте: на настоящем OnlineTestPad всё работает так же.</p>
-  </section>
-
-  <section class="tour wrap" id="tour" aria-label="Обучение на демо-тесте">
-    <div class="tour-stage" id="stage">
-      <div class="browser" id="browser">
-        <div class="browser-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="url"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>onlinetestpad.com/ru/testview/…</span>
+  <section class="how wrap" aria-labelledby="how-title">
+    <div class="how-side">
+      <h1 id="how-title" class="page-title page-title-sm">Попробуйте сами</h1>
+      <p class="page-sub">Это тренировочный тест с панелью Reshka. Зелёная подсказка показывает, куда нажать.</p>
+      <ol class="guide-steps">
+        <li data-step="go"><span class="pix">1</span><span>Нажмите «?» на панели<span class="desk-only"> или {combo(9)}</span></span></li>
+        <li data-step="eye"><span class="pix">2</span><span>Нажмите на глаз — откроется решение</span></li>
+        <li data-step="next"><span class="pix">3</span><span>Нажмите «Далее» — следующий вопрос</span></li>
+      </ol>
+      <div class="modes">
+        <div class="seg" role="group" aria-label="Сколько моделей решает">
+          <button type="button" aria-pressed="true" data-mode="solo">Одна модель</button>
+          <button type="button" aria-pressed="false" data-mode="duo">Две модели</button>
         </div>
-        <div class="otp" id="otp">
-          <div class="otp-main">
-            <div class="otp-progress">
-              <span class="otp-num" id="otpNum">3</span>
-              <span class="otp-bar"><i id="otpBar"></i></span>
-              <span class="otp-count" id="otpCount">3 из 12</span>
-            </div>
-            <div class="otp-card">
-              <p class="otp-q" id="otpQ">Сколько единиц в двоичной записи числа 113?</p>
-              <div class="otp-answers" id="otpA"></div>
-            </div>
-          </div>
-          <button class="otp-next" id="otpNext" type="button">Далее</button>
-          <aside class="otp-ads" aria-label="Рекламные блоки на странице теста">
-            <div class="otp-ad"><span class="otp-ad-lbl">Реклама</span><span class="sk sk-img"></span><span class="sk"></span><span class="sk sk-short"></span></div>
-            <div class="otp-ad otp-ad-2"><span class="otp-ad-lbl">Реклама</span><span class="sk"></span><span class="sk sk-short"></span></div>
-          </aside>
-          <div class="pp" id="pp">
-            <div class="pp-card">
-              <div class="pp-head">
-                <span class="pp-lbl">Реклама</span>
-                <button class="pp-eye" id="ppEye" type="button" aria-label="Показать решение" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                <button class="pp-go" id="ppGo" type="button" aria-label="Решить вопрос">?</button>
-              </div>
-              <div class="pp-out" id="ppOut" hidden></div>
-            </div>
-          </div>
-          <div class="spot" id="spot" aria-hidden="true"></div>
-        </div>
-      </div>
-      <p class="tour-status" role="status" aria-live="polite"><span class="led" id="demoLed"></span><span id="demoState">Ждёт вопроса</span><span class="demo-time" id="demoTime"></span></p>
-      <div class="keys-stage">
-        <canvas id="keycaps" role="img" aria-label="Клавиши Ctrl, Shift, 8 и 9. Клик по 9 решает вопрос, по 8 — прячет панель."></canvas>
-        <p class="keys-hint" id="keysHint">Ctrl + Shift + 9 — или кликните «9»</p>
+        <p class="modes-note">Две модели решают вопрос вместе и сверяют ответ.</p>
       </div>
     </div>
 
-    <ol class="tour-steps">
-{step_html}
-      <li class="tstep tstep-end">
-        <h2>Вот и всё</h2>
-        <p>На настоящем тесте — те же три действия: {combo(9)}, глаз, «Далее».</p>
-        <div class="tstep-end-actions"><a class="btn" href="{{p}}install/"><span>Установить Reshka</span></a><a class="text-link" href="{{p}}pricing/">Тарифы <span aria-hidden="true">→</span></a></div>
-      </li>
-    </ol>
+    <div class="how-main" data-demo>
+      {mock_test()}
+      <p class="demo-status" role="status" aria-live="polite"><span class="led" data-el="led"></span><span data-el="state">Ждёт вопроса</span><span class="demo-time" data-el="time"></span></p>
+      <div class="keys-stage">
+        <canvas id="keycaps" role="img" aria-label="Клавиши Ctrl, Shift, 8 и 9. Клик по 9 решает вопрос, по 8 — прячет панель."></canvas>
+        <p class="keys-hint" id="keysHint">Можно и клавишами: Ctrl + Shift + 9</p>
+      </div>
+      <span class="guide-ring" aria-hidden="true"></span>
+      <span class="guide-tip" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="combos-title">
+    <div class="wrap">
+      <h2 id="combos-title" class="sec-title">Две комбинации клавиш</h2>
+      <dl class="combos">
+        <div><dt>{combo(9)}</dt><dd>Решить вопрос. Работает и при спрятанной панели: ответ отметится молча.</dd></div>
+        <div><dt>{combo(8)}</dt><dd>Спрятать панель и вернуть обратно. Ответ при этом не теряется.</dd></div>
+        <div><dt><span class="dt-mac">На Mac</span></dt><dd>Control вместо Ctrl. Занятое сочетание меняется в chrome://extensions/shortcuts.</dd></div>
+      </dl>
+    </div>
   </section>''')
 
 # ───────────── install ─────────────
@@ -322,17 +315,17 @@ def mock_toolbar(yandex):
             '<span class="mt-menu"><span class="mt-item">Reshka</span></span>')
     icon = ('<span class="mt-burger">≡</span>' if yandex else
             '<svg class="mt-puzzle" viewBox="0 0 24 24"><path d="M10 3a2 2 0 0 1 4 0v1h4a1 1 0 0 1 1 1v4h1a2 2 0 0 1 0 4h-1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4H4a2 2 0 0 1 0-4h1V5a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
-    return (f'<figure class="mock mock-toolbar" aria-hidden="true"><span class="mt-url">onlinetestpad.com</span>{icon}{menu}</figure>')
+    return f'<figure class="mock mock-toolbar" aria-hidden="true"><span class="mt-url">onlinetestpad.com</span>{icon}{menu}</figure>'
 
 
 def install_steps(yandex):
     store_p = ('Яндекс Браузер ставит расширения оттуда же.' if yandex else
                'Откроется страница расширения в официальном магазине Google.')
-    find = ('Найдите значок' if yandex else 'Откройте расширение')
+    find = 'Найдите значок' if yandex else 'Откройте расширение'
     find_p = ('Он появится справа от адресной строки. Все расширения — в меню ≡ → «Дополнения».' if yandex else
               'Нажмите на пазл справа от адресной строки и выберите Reshka.')
     return f'''
-      <li><span class="inst-n pix" aria-hidden="true">1</span><div class="inst-body"><h2>Откройте Reshka в Chrome Web Store</h2><p>{store_p}</p><a class="btn" href="#" data-store-link><span>Открыть Chrome Web Store</span></a></div></li>
+      <li><span class="inst-n pix" aria-hidden="true">1</span><div class="inst-body"><h2>Откройте Reshka в Chrome Web Store</h2><p>{store_p}</p><a class="btn btn-go" href="#" data-store-link><span>Открыть Chrome Web Store</span></a></div></li>
       <li><span class="inst-n pix" aria-hidden="true">2</span><div class="inst-body"><h2>Нажмите «Установить»</h2><p>И подтвердите в окошке: «Установить расширение».</p></div>{mock_dialog()}</li>
       <li><span class="inst-n pix" aria-hidden="true">3</span><div class="inst-body"><h2>{find}</h2><p>{find_p}</p></div>{mock_toolbar(yandex)}</li>
       <li><span class="inst-n pix" aria-hidden="true">4</span><div class="inst-body"><h2>Введите пароль</h2><p>Он приходит после оплаты подписки. Нажмите «Открыть» — это нужно один раз на компьютере.</p></div>{mock_popup()}</li>
@@ -397,7 +390,7 @@ page('pricing/', 'Тарифы — Reshka',
         <li>Вторая модель на каждом вопросе</li>
         <li>Сверка в панели: ✓ или ✗</li>
       </ul>
-      <a class="btn btn-ink" href="#plans" data-plan="duo"><span>Выбрать Дуэт</span></a>
+      <a class="btn btn-go" href="#plans" data-plan="duo"><span>Выбрать Дуэт</span></a>
     </article>
   </section>
 
@@ -412,7 +405,7 @@ page('pricing/', 'Тарифы — Reshka',
     </div>
   </section>''')
 
-# ───────────── faq ─────────────
+# ───────────── faq: the "?" sculpture lives here now ─────────────
 QA = [
     ('Где работает Reshka?', 'На onlinetestpad.com — в Chrome и Яндекс Браузере на компьютере, версии 116 и новее.'),
     ('А на телефоне?', 'Нет. Расширения ставятся в браузер на компьютере.'),
@@ -427,12 +420,16 @@ QA = [
 items = '\n'.join(f'      <details>\n        <summary>{q}</summary>\n        <p>{a}</p>\n      </details>' for q, a in QA)
 page('faq/', 'Вопросы — Reshka',
      'Где работает Reshka, нужен ли VPN, можно ли на нескольких компьютерах и что с формулами на картинках.',
-     cta=('Проще один раз попробовать', 'Демо-тест прямо в браузере, без установки.', ('Пройти демо', 'how/'), ('Тарифы', 'pricing/')),
+     cta=('Проще один раз попробовать', 'Тренировочный тест прямо на сайте, без установки.', ('Попробовать самому', 'how/'), ('Тарифы', 'pricing/')),
      body=f'''
   <section class="page-head wrap">
     <h1 class="page-title">Вопросы и ответы</h1>
   </section>
-  <section class="wrap faq" aria-label="Ответы">
+  <section class="wrap faq faq-grid" aria-label="Ответы">
+    <div class="faq-art">
+      <canvas class="voxels" id="voxels" aria-hidden="true"></canvas>
+      <p class="hero-state" id="heroState" aria-hidden="true"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
+    </div>
     <div class="faq-list">
 {items}
     </div>

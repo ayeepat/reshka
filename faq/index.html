@@ -37,9 +37,9 @@
     <a href="../how/">Как работает</a>
     <a href="../install/">Установка</a>
     <a href="../faq/" aria-current="page">Вопросы</a>
-    <a class="btn menu-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
+    <a class="btn btn-go menu-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
   </nav>
-  <a class="btn btn-sm nav-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
+  <a class="btn btn-go btn-sm nav-cta" href="../pricing/"><span>Тарифы от 390 ₽</span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i><i></i></button>
 </header>
 
@@ -48,7 +48,11 @@
   <section class="page-head wrap">
     <h1 class="page-title">Вопросы и ответы</h1>
   </section>
-  <section class="wrap faq" aria-label="Ответы">
+  <section class="wrap faq faq-grid" aria-label="Ответы">
+    <div class="faq-art">
+      <canvas class="voxels" id="voxels" aria-hidden="true"></canvas>
+      <p class="hero-state" id="heroState" aria-hidden="true"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
+    </div>
     <div class="faq-list">
       <details>
         <summary>Где работает Reshka?</summary>
@@ -94,9 +98,9 @@
   <div class="wrap band-inner">
     <div>
       <h2>Проще один раз попробовать</h2>
-      <p>Демо-тест прямо в браузере, без установки.</p>
+      <p>Тренировочный тест прямо на сайте, без установки.</p>
     </div>
-    <div class="band-actions"><a class="btn" href="../how/"><span>Пройти демо</span></a><a class="text-link" href="../pricing/">Тарифы <span aria-hidden="true">→</span></a></div>
+    <div class="band-actions"><a class="btn btn-go" href="../how/"><span>Попробовать самому</span></a><a class="text-link" href="../pricing/">Тарифы <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
