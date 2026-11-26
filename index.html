@@ -50,11 +50,25 @@
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title reveal">Тесты OnlineTestPad решаются сами</h1>
         <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите <span class="combo"><kbd data-key="ctrl">Ctrl</kbd><i>+</i><kbd data-key="shift">Shift</kbd><i>+</i><kbd data-key="9">9</kbd></span> на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
-        <a class="text-link reveal" href="pricing/">Тарифы от 390 ₽ <span aria-hidden="true">→</span></a>
+        <div class="reveal"><div class="try"><a class="try-panel" href="how/" data-trypanel><span class="tp-card" aria-hidden="true"><span class="tp-lbl">Демо</span><span class="tp-eye"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tp-go">?</span></span><span class="tp-tip">Нажмите «?» — попробуйте демо</span></a><p class="try-note">Бесплатно и без установки — прямо на сайте</p></div></div>
       </div>
-      <div class="hero-demo reveal">
-        <figure class="player" data-player>
-          <div class="player-screen" inert>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-3d" data-glyph="hero"></div>
+        <p class="hero-state" id="heroState"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section watch" aria-labelledby="watch-title">
+    <div class="bg-art bg-watch" data-glyph="eye" data-dim=".5" aria-hidden="true"></div>
+    <div class="wrap watch-grid">
+      <div class="watch-copy">
+        <h2 id="watch-title" class="sec-title">Так это выглядит на&nbsp;тесте</h2>
+        <p class="sec-sub">Три нажатия на вопрос: «?», глаз, «Далее». Это запись — в демо всё можно нажать самому.</p>
+        <a class="text-link text-go" href="how/">Открыть демо <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="player" data-player>
+        <div class="player-screen" inert>
       <div class="browser" data-el="browser">
         <div class="browser-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -89,23 +103,19 @@
           </div>
         </div><span class="cursor" data-el="cursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.3 3.2 7.3 3.3-1.4-3.2-7.2H16z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
       </div>
-          </div>
-          <figcaption class="player-steps">
-            <span data-seg="0"><i></i>Нажимаем «?»</span>
-            <span data-seg="1"><i></i>Ответ отмечен</span>
-            <span data-seg="2"><i></i>Открываем решение</span>
-            <span data-seg="3"><i></i>Жмём «Далее»</span>
-          </figcaption>
-        </figure>
-        <div class="player-cta">
-          <a class="btn btn-go" href="how/"><span>Попробовать самому</span></a>
-          <span class="player-note">Бесплатно, прямо на сайте</span>
         </div>
-      </div>
+        <figcaption class="player-steps">
+          <span data-seg="0"><i></i>Нажимаем «?»</span>
+          <span data-seg="1"><i></i>Ответ отмечен</span>
+          <span data-seg="2"><i></i>Открываем решение</span>
+          <span data-seg="3"><i></i>Жмём «Далее»</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section features" aria-labelledby="features-title">
+    <div class="bg-art bg-features" data-glyph="fields" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="features-title" class="sec-title">Что умеет Reshka</h2>
     </div>
@@ -165,6 +175,7 @@
   </section>
 
   <section class="section" aria-labelledby="price-title">
+    <div class="bg-art bg-teaser" data-glyph="ruble" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap teaser">
       <h2 id="price-title" class="sec-title">От 390 ₽ в&nbsp;месяц</h2>
       <div class="teaser-rows">
@@ -175,6 +186,16 @@
     </div>
   </section>
 </main>
+
+<section class="band band-try">
+  <div class="wrap band-inner">
+    <div>
+      <h2>Попробуйте, прежде чем платить</h2>
+      <p>Тренировочный тест прямо на сайте: «?», глаз, «Далее». Минута, без установки.</p>
+    </div>
+    <div class="try"><a class="try-panel" href="how/" data-trypanel><span class="tp-card" aria-hidden="true"><span class="tp-lbl">Демо</span><span class="tp-eye"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tp-go">?</span></span><span class="tp-tip">Нажмите «?» — попробуйте демо</span></a><p class="try-note">Бесплатно и без установки — прямо на сайте</p></div>
+  </div>
+</section>
 
 <footer class="foot">
   <div class="wrap foot-grid">

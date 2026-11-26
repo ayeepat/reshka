@@ -34,12 +34,59 @@ function say(text) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2800);
 }
 
-// ───── faq: the "?" sculpture ─────
-let voxels = null;
-if ($('#voxels')) {
-  import('./voxel.js')
-    .then(({createVoxels}) => { voxels = createVoxels($('#voxels'), {onAnswer: greenPulse, caption: $('#heroState')}); })
-    .catch(err => { console.warn('3D is off:', err); $('.faq-art')?.remove(); });
+// ───── cube sculptures, behind the page, all on one shared canvas ─────
+let hero = null;
+if ($('[data-glyph]')) (async () => {
+  try {
+    const [{createStage}, {createGlyph}, {GLYPHS}] = await Promise.all([import('./stage3d.js'), import('./glyph.js'), import('./shapes.js')]);
+    const stage = createStage();
+    for (const el of document.querySelectorAll('[data-glyph]')) {
+      if (el.dataset.glyph === 'hero') hero = startHero(stage, createGlyph, GLYPHS.hero, el);
+      else createGlyph(stage, el, {...GLYPHS[el.dataset.glyph], dim: +(el.dataset.dim || 1)});
+    }
+  } catch (err) { console.warn('3D is off:', err); }
+})();
+
+// ───── the way into the demo: press «?» on the panel, watch it solve, land in the demo ─────
+for (const a of document.querySelectorAll('[data-trypanel]')) a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   // new tab: let the browser do it
+  e.preventDefault();
+  if (a.classList.contains('is-solving')) return;
+  a.classList.add('is-solving');
+  setTimeout(() => {
+    a.classList.add('is-done');
+    const r = a.querySelector('.tp-eye').getBoundingClientRect();
+    greenPulse({x: r.left + r.width / 2, y: r.top + r.height / 2});
+  }, 650);
+  setTimeout(() => { location.href = a.href; }, 1150);
+});
+addEventListener('pageshow', () => document.querySelectorAll('[data-trypanel]').forEach(a => a.classList.remove('is-solving', 'is-done')));
+
+// the hero "?" plays the product's loop, and its caption says what is happening
+function startHero(stage, createGlyph, def, el) {
+  const cap = $('#heroState'), [led, text, time] = cap.children;
+  let n = 3, started = 0, ticker = 0;
+  const secs = s => s.toFixed(1).replace('.', ',') + ' с';
+  const g = createGlyph(stage, el, {...def,
+    onStep(name) {
+      if (name === 'question') { text.textContent = `Вопрос ${n} из 12`; led.className = 'led'; time.textContent = ''; }
+      if (name === 'thinking') {
+        text.textContent = 'Решает…'; led.className = 'led is-busy'; started = performance.now();
+        clearInterval(ticker); ticker = setInterval(() => { time.textContent = secs((performance.now() - started) / 1000); }, 100);
+      }
+      if (name === 'back') { n = n >= 12 ? 3 : n + 1; text.textContent = 'Следующий вопрос'; led.className = 'led'; time.textContent = ''; }
+    },
+    onSettle(name) {
+      if (name !== 'answer') return;
+      clearInterval(ticker);
+      text.textContent = 'Ответ отмечен'; led.className = 'led is-done';
+      greenPulse(g.center());
+    },
+  });
+  cap.classList.add('is-placed');
+  const solve = () => { if (g.step === 'question') g.jump('thinking'); };
+  el.parentElement.addEventListener('click', solve);
+  return {solve};
 }
 
 // ───── home: the practice test playing itself ─────
@@ -80,7 +127,7 @@ if ($('.seg-browser')) import('./install.js').then(({startInstall}) => startInst
 // ───── hotkeys: Ctrl+Shift+9 solves, Ctrl+Shift+8 hides the panel, wherever there is something to show ─────
 function run(action) {
   if (demo) { if (action === 'toggle') demo.toggle(); else demo.solve(); return; }
-  if (voxels && action === 'solve') voxels.solve();
+  if (hero && action === 'solve') hero.solve();
 }
 const kbds = name => document.querySelectorAll(`kbd[data-key="${name}"]`);
 const keyName = e => e.key === 'Control' || e.key === 'Meta' ? 'ctrl' : e.key === 'Shift' ? 'shift' : e.code === 'Digit9' ? '9' : e.code === 'Digit8' ? '8' : null;

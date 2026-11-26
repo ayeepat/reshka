@@ -23,6 +23,18 @@ def combo(digit):
             f'<i>+</i><kbd data-key="{digit}">{digit}</kbd></span>')
 
 
+def try_panel(note='Бесплатно и без установки — прямо на сайте'):
+    """The way into the demo: the extension's own panel, with «?» waiting to be pressed."""
+    return (f'<div class="try"><a class="try-panel" href="{{p}}how/" data-trypanel>'
+            f'<span class="tp-card" aria-hidden="true"><span class="tp-lbl">Демо</span><span class="tp-eye">{EYE}</span><span class="tp-go">?</span></span>'
+            f'<span class="tp-tip">Нажмите «?» — попробуйте демо</span></a>'
+            f'<p class="try-note">{note}</p></div>')
+
+
+def head_art(glyph):
+    return f'<div class="head-art" data-glyph="{glyph}" data-dim=".7" aria-hidden="true"></div>'
+
+
 def mock_test(player=False):
     """The practice test page with the extension's panel on its ad block."""
     return f'''<div class="browser" data-el="browser">
@@ -70,16 +82,21 @@ def page(path, title, desc, body, cta=None, body_class=''):
     foot_links = ''.join(f'<a href="{p}{href}">{name}</a>' for href, name in NAV + [('pricing/', 'Тарифы')])
     band = ''
     if cta:
-        head, text, (label, href), more = cta
-        extra = f'<a class="text-link" href="{p}{more[1]}">{more[0]} <span aria-hidden="true">→</span></a>' if more else ''
+        head, text, action, more = cta
+        if action == 'try':
+            act = try_panel()
+        else:
+            label, href = action
+            extra = f'<a class="text-link" href="{p}{more[1]}">{more[0]} <span aria-hidden="true">→</span></a>' if more else ''
+            act = f'<div class="band-actions"><a class="btn btn-go" href="{p}{href}"><span>{label}</span></a>{extra}</div>'
         band = f'''
-<section class="band">
+<section class="band{' band-try' if action == 'try' else ''}">
   <div class="wrap band-inner">
     <div>
       <h2>{head}</h2>
       <p>{text}</p>
     </div>
-    <div class="band-actions"><a class="btn btn-go" href="{p}{href}"><span>{label}</span></a>{extra}</div>
+    {act}
   </div>
 </section>
 '''
@@ -129,7 +146,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 <main id="main">
 {body.replace('{p}', p)}
 </main>
-{band.strip() and band}
+{band.strip() and band.replace('{p}', p)}
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
@@ -151,38 +168,50 @@ def page(path, title, desc, body, cta=None, body_class=''):
     print('wrote', out.relative_to(ROOT))
 
 
-# ───────────── home: a recorded run of the panel, then what it can do ─────────────
+# ───────────── home: what it is, the 3D "?" doing its job, the way into the demo ─────────────
 page('', 'Reshka — тесты OnlineTestPad решаются сами',
      'Расширение для Chrome и Яндекс Браузера. Нажмите Ctrl+Shift+9 на вопросе OnlineTestPad — Reshka отметит ответ и покажет решение.',
-     body_class='is-home', body=f'''
+     body_class='is-home',
+     cta=('Попробуйте, прежде чем платить', 'Тренировочный тест прямо на сайте: «?», глаз, «Далее». Минута, без установки.', 'try', None),
+     body=f'''
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title reveal">Тесты OnlineTestPad решаются сами</h1>
         <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
-        <a class="text-link reveal" href="{{p}}pricing/">Тарифы от 390 ₽ <span aria-hidden="true">→</span></a>
+        <div class="reveal">{try_panel()}</div>
       </div>
-      <div class="hero-demo reveal">
-        <figure class="player" data-player>
-          <div class="player-screen" inert>
-      {mock_test(player=True)}
-          </div>
-          <figcaption class="player-steps">
-            <span data-seg="0"><i></i>Нажимаем «?»</span>
-            <span data-seg="1"><i></i>Ответ отмечен</span>
-            <span data-seg="2"><i></i>Открываем решение</span>
-            <span data-seg="3"><i></i>Жмём «Далее»</span>
-          </figcaption>
-        </figure>
-        <div class="player-cta">
-          <a class="btn btn-go" href="{{p}}how/"><span>Попробовать самому</span></a>
-          <span class="player-note">Бесплатно, прямо на сайте</span>
-        </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-3d" data-glyph="hero"></div>
+        <p class="hero-state" id="heroState"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
       </div>
     </div>
   </section>
 
+  <section class="section watch" aria-labelledby="watch-title">
+    <div class="bg-art bg-watch" data-glyph="eye" data-dim=".5" aria-hidden="true"></div>
+    <div class="wrap watch-grid">
+      <div class="watch-copy">
+        <h2 id="watch-title" class="sec-title">Так это выглядит на&nbsp;тесте</h2>
+        <p class="sec-sub">Три нажатия на вопрос: «?», глаз, «Далее». Это запись — в демо всё можно нажать самому.</p>
+        <a class="text-link text-go" href="{{p}}how/">Открыть демо <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="player" data-player>
+        <div class="player-screen" inert>
+      {mock_test(player=True)}
+        </div>
+        <figcaption class="player-steps">
+          <span data-seg="0"><i></i>Нажимаем «?»</span>
+          <span data-seg="1"><i></i>Ответ отмечен</span>
+          <span data-seg="2"><i></i>Открываем решение</span>
+          <span data-seg="3"><i></i>Жмём «Далее»</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section features" aria-labelledby="features-title">
+    <div class="bg-art bg-features" data-glyph="fields" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="features-title" class="sec-title">Что умеет Reshka</h2>
     </div>
@@ -242,6 +271,7 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
   </section>
 
   <section class="section" aria-labelledby="price-title">
+    <div class="bg-art bg-teaser" data-glyph="ruble" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap teaser">
       <h2 id="price-title" class="sec-title">От 390 ₽ в&nbsp;месяц</h2>
       <div class="teaser-rows">
@@ -336,7 +366,8 @@ page('install/', 'Установка — Reshka',
      'Как установить Reshka в Chrome и Яндекс Браузер: пять шагов, около минуты.',
      cta=('Ещё нет пароля?', 'Он приходит сразу после оплаты подписки.', ('Выбрать тариф', 'pricing/'), None),
      body=f'''
-  <section class="page-head wrap">
+  <section class="page-head wrap has-art">
+    {head_art('puzzle')}
     <h1 class="page-title">Установка</h1>
     <p class="page-sub">Около минуты в Chrome или Яндекс Браузере на компьютере.</p>
     <div class="phone-note" id="phoneNote" hidden>
@@ -359,8 +390,9 @@ page('install/', 'Установка — Reshka',
 # ───────────── pricing ─────────────
 page('pricing/', 'Тарифы — Reshka',
      'Соло — 390 ₽ в месяц, одна модель на вопрос. Дуэт — 690 ₽ в месяц, две модели решают одновременно и сверяют ответ.',
-     body='''
-  <section class="page-head wrap">
+     body=f'''
+  <section class="page-head wrap has-art">
+    {head_art('duo')}
     <h1 class="page-title">Тарифы</h1>
     <p class="page-sub">Платите за месяц или сразу за семестр — так примерно на четверть дешевле.</p>
     <div class="seg seg-period" role="group" aria-label="Период оплаты">
@@ -399,7 +431,7 @@ page('pricing/', 'Тарифы — Reshka',
       <h2 id="after-title" class="sec-title">После оплаты</h2>
       <ol class="steps">
         <li><span class="step-n pix" aria-hidden="true">1</span><h3>Получите пароль</h3><p>Он открывает ваш ключ. На одном компьютере его вводят один раз.</p></li>
-        <li><span class="step-n pix" aria-hidden="true">2</span><h3>Установите расширение</h3><p>Из Chrome Web Store, около минуты. <a href="{p}install/">Инструкция</a></p></li>
+        <li><span class="step-n pix" aria-hidden="true">2</span><h3>Установите расширение</h3><p>Из Chrome Web Store, около минуты. <a href="{{p}}install/">Инструкция</a></p></li>
         <li><span class="step-n pix" aria-hidden="true">3</span><h3>Откройте тест</h3><p>И нажмите Ctrl + Shift + 9 на первом вопросе.</p></li>
       </ol>
     </div>
@@ -420,16 +452,13 @@ QA = [
 items = '\n'.join(f'      <details>\n        <summary>{q}</summary>\n        <p>{a}</p>\n      </details>' for q, a in QA)
 page('faq/', 'Вопросы — Reshka',
      'Где работает Reshka, нужен ли VPN, можно ли на нескольких компьютерах и что с формулами на картинках.',
-     cta=('Проще один раз попробовать', 'Тренировочный тест прямо на сайте, без установки.', ('Попробовать самому', 'how/'), ('Тарифы', 'pricing/')),
+     cta=('Проще один раз попробовать', 'Тренировочный тест прямо на сайте: «?», глаз, «Далее». Без установки.', 'try', None),
      body=f'''
-  <section class="page-head wrap">
+  <section class="page-head wrap has-art">
+    {head_art('bubble')}
     <h1 class="page-title">Вопросы и ответы</h1>
   </section>
-  <section class="wrap faq faq-grid" aria-label="Ответы">
-    <div class="faq-art">
-      <canvas class="voxels" id="voxels" aria-hidden="true"></canvas>
-      <p class="hero-state" id="heroState" aria-hidden="true"><span class="led"></span><span class="hs-text">Вопрос 3 из 12</span><span class="hs-time"></span></p>
-    </div>
+  <section class="wrap faq" aria-label="Ответы">
     <div class="faq-list">
 {items}
     </div>
