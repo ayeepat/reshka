@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Reshka — Reveal</title>
+  <path fill="#0d0d0d" fill-rule="evenodd" d="M4 0h24v2h2v2h2v24h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+  <path fill="#f2f1ec" fill-rule="evenodd" d="M2 14h2v-3h4V8h4V6h8v2h4v3h4v3h2v4h-2v3h-4v3h-4v2h-8v-2H8v-3H4v-3H2z M6 15v2h2v2h4v2h8v-2h4v-2h2v-2h-2v-2h-4v-2h-8v2H8v2z"/>
+  <path fill="#5fd38a" fill-rule="evenodd" d="M14 10h4v2h2v8h-2v2h-4v-2h-2v-8h2z"/>
+  <path fill="#0d0d0d" fill-rule="evenodd" d="M16 13h2v3h-2z"/>
+</svg>
