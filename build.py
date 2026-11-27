@@ -29,10 +29,6 @@ def try_press():
             '<span class="press-tip" aria-hidden="true">Нажмите — бесплатно и без установки</span></div>')
 
 
-def head_art(glyph):
-    return f'<div class="head-art" data-glyph="{glyph}" data-dim=".7" aria-hidden="true"></div>'
-
-
 def mock_test(player=False):
     """The practice test page with the extension's panel on its ad block."""
     return f'''<div class="browser" data-el="browser">
@@ -138,7 +134,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 {links}
     <a class="btn btn-go menu-cta" href="{p}pricing/"><span>Тарифы от 390 ₽</span></a>
   </nav>
-  <a class="btn btn-go btn-sm nav-cta" href="{p}pricing/"{cur if path == 'pricing/' else ""}><span>Тарифы от 390 ₽</span></a>
+  <a class="btn btn-go nav-cta" href="{p}pricing/"{cur if path == 'pricing/' else ""}><span>Тарифы от 390 ₽</span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i><i></i></button>
 </header>
 
@@ -188,7 +184,6 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
   </section>
 
   <section class="section watch" aria-labelledby="watch-title">
-    <div class="bg-art bg-watch" data-glyph="eye" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap watch-grid">
       <div class="watch-copy">
         <h2 id="watch-title" class="sec-title">Так это выглядит на&nbsp;тесте</h2>
@@ -210,7 +205,6 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
   </section>
 
   <section class="section features" aria-labelledby="features-title">
-    <div class="bg-art bg-features" data-glyph="fields" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="features-title" class="sec-title">Что умеет Reshka</h2>
     </div>
@@ -270,7 +264,6 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
   </section>
 
   <section class="section" aria-labelledby="price-title">
-    <div class="bg-art bg-teaser" data-glyph="ruble" data-dim=".5" aria-hidden="true"></div>
     <div class="wrap teaser">
       <h2 id="price-title" class="sec-title">От 390 ₽ в&nbsp;месяц</h2>
       <div class="teaser-rows">
@@ -365,8 +358,7 @@ page('install/', 'Установка — Reshka',
      'Как установить Reshka в Chrome и Яндекс Браузер: пять шагов, около минуты.',
      cta=('Ещё нет пароля?', 'Он приходит сразу после оплаты подписки.', ('Выбрать тариф', 'pricing/'), None),
      body=f'''
-  <section class="page-head wrap has-art">
-    {head_art('puzzle')}
+  <section class="page-head wrap">
     <h1 class="page-title">Установка</h1>
     <p class="page-sub">Около минуты в Chrome или Яндекс Браузере на компьютере.</p>
     <div class="phone-note" id="phoneNote" hidden>
@@ -390,8 +382,7 @@ page('install/', 'Установка — Reshka',
 page('pricing/', 'Тарифы — Reshka',
      'Соло — 390 ₽ в месяц, одна модель на вопрос. Дуэт — 690 ₽ в месяц, две модели решают одновременно и сверяют ответ.',
      body=f'''
-  <section class="page-head wrap has-art">
-    {head_art('duo')}
+  <section class="page-head wrap">
     <h1 class="page-title">Тарифы</h1>
     <p class="page-sub">Платите за месяц или сразу за семестр — так примерно на четверть дешевле.</p>
     <div class="seg seg-period" role="group" aria-label="Период оплаты">
@@ -436,7 +427,7 @@ page('pricing/', 'Тарифы — Reshka',
     </div>
   </section>''')
 
-# ───────────── faq: the "?" sculpture lives here now ─────────────
+# ───────────── faq ─────────────
 QA = [
     ('Где работает Reshka?', 'На onlinetestpad.com — в Chrome и Яндекс Браузере на компьютере, версии 116 и новее.'),
     ('А на телефоне?', 'Нет. Расширения ставятся в браузер на компьютере.'),
@@ -453,8 +444,7 @@ page('faq/', 'Вопросы — Reshka',
      'Где работает Reshka, нужен ли VPN, можно ли на нескольких компьютерах и что с формулами на картинках.',
      cta=('Проще один раз попробовать', 'Тренировочный тест прямо на сайте: «?», глаз, «Далее». Без установки.', 'try', None),
      body=f'''
-  <section class="page-head wrap has-art">
-    {head_art('bubble')}
+  <section class="page-head wrap">
     <h1 class="page-title">Вопросы и ответы</h1>
   </section>
   <section class="wrap faq" aria-label="Ответы">

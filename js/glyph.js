@@ -34,9 +34,9 @@ const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 /**
  * shapes: arrays of strings. steps: [{name, to, dur, hold, shake}] — morph to shape `to` over `dur`
- * seconds, then hold. spin: 'y' | 'z' turns the whole sculpture. push: the cursor shoves cubes.
+ * seconds, then hold. push: the cursor shoves cubes.
  */
-export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, spin = null, push = false, shadows = false, start = 0, dim = 1, onStep, onSettle}) {
+export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, push = false, shadows = false, start = 0, onStep, onSettle}) {
   const sets = shapes.map(s => cells(s, depth));
   const N = Math.max(...sets.map(s => s.length));
   const tone = Array.from({length: N}, () => { const r = rand(); return r < .76 ? 0 : r < .9 ? 1 : 2; });
@@ -47,7 +47,7 @@ export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, sp
     for (let i = 0; i < N; i++) {
       const c = i < set.length ? set[i] : set[Math.floor(rand() * set.length)];
       P.push(c.p); S[i] = i < set.length ? 1 : 0;
-      C.push(new THREE.Color(PALETTE[c.k]?.[tone[i]] ?? PALETTE.X[tone[i]]).multiplyScalar(dim));   // dim: background sculptures
+      C.push(new THREE.Color(PALETTE[c.k]?.[tone[i]] ?? PALETTE.X[tone[i]]));
     }
     pos.push(P); scl.push(S); col.push(C);
   }
@@ -79,7 +79,6 @@ export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, sp
   rim.position.set(10, 3, -12);
   scene.add(rim);
 
-  if (dim < 1) { key.intensity *= dim; rim.intensity *= dim; }   // background sculptures stay in the background
   const mesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .14), new THREE.MeshStandardMaterial({roughness: .36}), N);
   mesh.castShadow = mesh.receiveShadow = shadows;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -131,12 +130,10 @@ export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, sp
       const shake = s.shake && !still ? Math.min(1, stepT / .25) : 0;
 
       group.scale.setScalar(baseScale);
-      // lean toward the cursor; spinning sculptures turn on their own
+      // lean toward the cursor
       const tx = pointer.mouse ? (pointer.x / innerWidth * 2 - 1) : 0, ty = pointer.mouse ? (pointer.y / innerHeight * 2 - 1) : 0;
       const sway = still ? 0 : Math.sin(t * .35) * .16;
-      if (spin === 'y') group.rotation.y += dt * .9;
-      else group.rotation.y += ((tx * .38 + sway) - group.rotation.y) * Math.min(1, dt * 3);
-      if (spin === 'z') group.rotation.z -= dt * 1.3;
+      group.rotation.y += ((tx * .38 + sway) - group.rotation.y) * Math.min(1, dt * 3);
       group.rotation.x += ((ty * .2) - group.rotation.x) * Math.min(1, dt * 3);
       group.updateMatrixWorld();
 
@@ -182,7 +179,6 @@ export function createGlyph(stage, el, {shapes, steps, depth = 3, fill = .82, sp
     },
   });
 
-  scene.environmentIntensity = dim;
   return {
     view,
     /** Jump to the step with this name (used by "solve now"). */

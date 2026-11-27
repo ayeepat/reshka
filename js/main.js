@@ -34,16 +34,13 @@ function say(text) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2800);
 }
 
-// ───── cube sculptures, behind the page, all on one shared canvas ─────
+// ───── home: the hero "?", a cube sculpture on a WebGL canvas behind the page ─────
 let hero = null;
-if ($('[data-glyph]')) (async () => {
+const heroArt = $('[data-glyph="hero"]');
+if (heroArt) (async () => {
   try {
-    const [{createStage}, {createGlyph}, {GLYPHS}] = await Promise.all([import('./stage3d.js'), import('./glyph.js'), import('./shapes.js')]);
-    const stage = createStage();
-    for (const el of document.querySelectorAll('[data-glyph]')) {
-      if (el.dataset.glyph === 'hero') hero = startHero(stage, createGlyph, GLYPHS.hero, el);
-      else createGlyph(stage, el, {...GLYPHS[el.dataset.glyph], dim: +(el.dataset.dim || 1)});
-    }
+    const [{createStage}, {createGlyph}, {HERO}] = await Promise.all([import('./stage3d.js'), import('./glyph.js'), import('./shapes.js')]);
+    hero = startHero(createStage(), createGlyph, HERO, heroArt);
   } catch (err) { console.warn('3D is off:', err); }
 })();
 
