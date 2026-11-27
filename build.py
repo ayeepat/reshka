@@ -8,8 +8,6 @@ ROOT = pathlib.Path(__file__).parent
 ORIGIN = 'https://ayeepat.github.io/reshka'   # change to https://reshka.app once the domain points here
 STORE_URL = ''                                 # the Chrome Web Store listing, once it is published
 
-MARK = ('<svg class="brand-mark" viewBox="0 0 8 11" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h6v1H1zM0 2h3v1H0zM5 '
-        '2h3v1H5zM0 3h2v1H0zM6 3h2v1H6zM5 4h3v1H5zM4 5h3v1H4zM3 6h3v1H3zM3 7h2v1H3zM3 9h2v2H3z"/></svg>')
 NAV = [('how/', 'Как работает'), ('install/', 'Установка'), ('faq/', 'Вопросы')]
 EYE = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" '
        'stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>'
@@ -77,6 +75,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
     depth = path.count('/')
     p = '../' * depth                     # prefix from this page back to the site root
     home = p or './'
+    logo = f'<img class="brand-mark" src="{p}img/reshka-logo.svg" width="32" height="32" alt="">'
     cur = ' aria-current="page"'
     links = '\n'.join(f'    <a href="{p}{href}"{cur if href == path else ""}>{name}</a>' for href, name in NAV)
     foot_links = ''.join(f'<a href="{p}{href}">{name}</a>' for href, name in NAV + [('pricing/', 'Тарифы')])
@@ -117,7 +116,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{ORIGIN}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{p}img/reshka-logo.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" href="{p}fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}css/fonts.css">
@@ -134,7 +133,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 <a class="skip" href="#main">К содержанию</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="{home}" aria-label="Reshka — на главную">{MARK}<span>Reshka</span></a>
+  <a class="brand" href="{home}" aria-label="Reshka — на главную">{logo}<span>Reshka</span></a>
   <nav class="menu" id="menu" aria-label="Разделы">
 {links}
     <a class="btn btn-go menu-cta" href="{p}pricing/"><span>Тарифы от 390 ₽</span></a>
@@ -150,7 +149,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="{home}">{MARK}<span>Reshka</span></a>
+      <a class="brand" href="{home}">{logo}<span>Reshka</span></a>
       <p>Тесты OnlineTestPad решаются сами. Расширение для Chrome и Яндекс Браузера.</p>
     </div>
     <nav class="foot-nav" aria-label="Разделы в подвале">{foot_links}</nav>

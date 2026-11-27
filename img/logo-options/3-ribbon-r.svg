@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Reshka — Ribbon R</title>
+  <path fill="#0d0d0d" fill-rule="evenodd" d="M4 0h24v2h2v2h2v24h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+  <path fill="#f2f1ec" fill-rule="evenodd" d="M4 5h17l6 6v5l-7 7-4-4 5-5v-2l-2-2H9z"/>
+  <path fill="#f2f1ec" fill-rule="evenodd" d="M4 11l6 6v10H4z"/>
+  <path fill="#5fd38a" fill-rule="evenodd" d="M11 14h7l11 13h-9z"/>
+</svg>

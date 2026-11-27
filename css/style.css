@@ -160,8 +160,8 @@ kbd.is-down { transform: translateY(2px); border-bottom-width: 1px; background: 
   transition: background .3s, border-color .3s;
 }
 .nav.is-solid, .nav.is-open { background: var(--void); border-color: var(--line); }
-.brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font: 600 19px/1 var(--f-sans); letter-spacing: -.03em; }
-.brand-mark { width: 14px; height: 19px; fill: var(--paper); shape-rendering: crispEdges; }
+.brand { display: inline-flex; align-items: center; gap: var(--s2); text-decoration: none; font: 600 19px/1 var(--f-sans); letter-spacing: -.03em; }
+.brand-mark { flex: none; }
 .menu { display: flex; gap: var(--s6); margin-left: auto; }
 .menu a:not(.btn) { position: relative; padding: var(--s2) 0; text-decoration: none; color: var(--mute); font: 400 15px/1 var(--f-sans); transition: color .2s; }
 .menu a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform .24s var(--steps); }
