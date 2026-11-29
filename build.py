@@ -21,12 +21,32 @@ def combo(digit):
             f'<i>+</i><kbd data-key="{digit}">{digit}</kbd></span>')
 
 
+def web_shortcuts():
+    return f'''<section class="section" id="web-shortcuts" aria-labelledby="web-keys-title">
+    <div class="wrap">
+      <h2 id="web-keys-title" class="sec-title">Клавиши Reshka для веб-страниц</h2>
+      <p class="sec-sub">В версии для обычных сайтов все три команды работают прямо во вкладке. На Windows удерживайте Ctrl и Shift, на Mac — Control (⌃) и Shift. Затем нажмите цифру в верхнем ряду.</p>
+      <dl class="combos">
+        <div><dt>{combo(9)}</dt><dd>Решить по снимку экрана. Одного нажатия достаточно, чтобы прочитать вопросы, которые сейчас видны во вкладке.</dd></div>
+        <div><dt>{combo(8)}</dt><dd>Показать ответ на странице. Повторное нажатие скроет его.</dd></div>
+        <div><dt>{combo(7)}</dt><dd>Решить в выбранной области. Обведите вопрос мышью и отпустите кнопку. С клавиатуры выберите два угла стрелками и подтвердите каждый клавишей Enter. Esc отменяет выделение.</dd></div>
+      </dl>
+    </div>
+  </section>'''
+
+
 def try_press():
     """The way into the demo: a raised green key-like button, with a small sign that says to press it."""
     return ('<div class="try"><a class="press" href="{p}how/" data-press>'
             '<span class="press-edge" aria-hidden="true"></span>'
             '<span class="press-face">Попробовать демо <i aria-hidden="true">→</i></span></a>'
             '<span class="press-tip" aria-hidden="true">Нажмите — бесплатно и без установки</span></div>')
+
+
+def send_note(text):
+    """Shown only on phones (main.js unhides it): Reshka runs on a computer, so offer to send the link there."""
+    return (f'<div class="phone-note" data-send hidden>\n      <p>{text}</p>\n'
+            '      <button class="btn btn-sm" type="button"><span>Отправить ссылку</span></button>\n    </div>')
 
 
 def mock_test(player=False):
@@ -113,6 +133,7 @@ def page(path, title, desc, body, cta=None, body_class=''):
 <meta property="og:image" content="{ORIGIN}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{p}img/reshka-logo.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="preload" href="{p}fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}css/fonts.css">
@@ -174,7 +195,7 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title reveal">Тесты OnlineTestPad решаются сами</h1>
         <p class="lead reveal">Расширение для Chrome и Яндекс Браузера. Нажмите {combo(9)} на&nbsp;вопросе — Reshka отметит ответ в&nbsp;тесте и&nbsp;покажет решение в&nbsp;пару строк.</p>
-        <div class="reveal">{try_press()}</div>
+        <div class="reveal">{try_press()}{send_note('Reshka работает в браузере на компьютере. Отправьте себе ссылку и откройте её там.')}</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-art-3d" data-glyph="hero"></div>
@@ -203,6 +224,8 @@ page('', 'Reshka — тесты OnlineTestPad решаются сами',
       </figure>
     </div>
   </section>
+
+  {web_shortcuts()}
 
   <section class="section features" aria-labelledby="features-title">
     <div class="wrap">
@@ -311,14 +334,16 @@ page('how/', 'Как работает — Reshka',
 
   <section class="section" aria-labelledby="combos-title">
     <div class="wrap">
-      <h2 id="combos-title" class="sec-title">Две комбинации клавиш</h2>
+      <h2 id="combos-title" class="sec-title">Клавиши в демо OnlineTestPad</h2>
       <dl class="combos">
         <div><dt>{combo(9)}</dt><dd>Решить вопрос. Работает и при спрятанной панели: ответ отметится молча.</dd></div>
         <div><dt>{combo(8)}</dt><dd>Спрятать панель и вернуть обратно. Ответ при этом не теряется.</dd></div>
         <div><dt><span class="dt-mac">На Mac</span></dt><dd>Control вместо Ctrl. Занятое сочетание меняется в chrome://extensions/shortcuts.</dd></div>
       </dl>
     </div>
-  </section>''')
+  </section>
+
+  {web_shortcuts()}''')
 
 # ───────────── install ─────────────
 def mock_dialog():
@@ -360,11 +385,9 @@ page('install/', 'Установка — Reshka',
      body=f'''
   <section class="page-head wrap">
     <h1 class="page-title">Установка</h1>
-    <p class="page-sub">Около минуты в Chrome или Яндекс Браузере на компьютере.</p>
-    <div class="phone-note" id="phoneNote" hidden>
-      <p>Reshka ставится в браузер на компьютере. Отправьте себе ссылку и откройте её там.</p>
-      <button class="btn btn-sm" type="button" id="shareLink"><span>Отправить ссылку</span></button>
-    </div>
+    <p class="page-sub">Установка версии для OnlineTestPad в Chrome или Яндекс Браузере на компьютере занимает около минуты.</p>
+    <a class="text-link" href="{{p}}how/#web-shortcuts">Клавиши версии для обычных веб-страниц <span aria-hidden="true">→</span></a>
+    {send_note('Reshka ставится в браузер на компьютере. Отправьте себе ссылку и откройте её там.')}
   </section>
 
   <section class="install wrap" aria-label="Шаги установки">
@@ -429,14 +452,14 @@ page('pricing/', 'Тарифы — Reshka',
 
 # ───────────── faq ─────────────
 QA = [
-    ('Где работает Reshka?', 'На onlinetestpad.com — в Chrome и Яндекс Браузере на компьютере, версии 116 и новее.'),
+    ('Где работает Reshka?', 'Для onlinetestpad.com есть отдельное расширение. На других сайтах версия Reshka для веб-страниц читает вопросы с экрана или из выбранной области. <a href="{p}how/#web-shortcuts">Клавиши для Windows и Mac</a>.'),
     ('А на телефоне?', 'Нет. Расширения ставятся в браузер на компьютере.'),
     ('Как установить?', 'Через Chrome Web Store, это около минуты. <a href="{p}install/">Пошаговая инструкция для Chrome и Яндекс Браузера</a>.'),
     ('Reshka сама переходит к следующему вопросу?', 'Нет. Она отмечает ответ и останавливается. «Далее» и «Завершить» нажимаете вы.'),
     ('Насколько точные ответы?', 'Рядом с ответом всегда есть решение в одну–три строки — видно, откуда взялся ответ. В тарифе Дуэт вопрос решают две модели, и если ответы разошлись, в панели появится ✗.'),
     ('Что с формулами и картинками?', 'Рисунки из вопроса отправляются вместе с текстом. Если какой-то не прочитался, панель скажет, сколько именно.'),
     ('Нужен ли VPN?', 'Нет. Reshka сама выбирает сервер, который доступен из вашей сети.'),
-    ('Панель видно на странице?', 'Она маленькая, стоит на рекламном блоке и не раскрывается сама — ответ виден только после клика на глаз. Ctrl + Shift + 8 прячет её совсем.'),
+    ('Панель OnlineTestPad видно на странице?', 'Она маленькая, стоит на рекламном блоке и не раскрывается сама — ответ виден только после клика на глаз. Ctrl + Shift + 8 прячет её совсем.'),
     ('Можно на нескольких компьютерах?', 'Да, пароль работает на любом. На чужом компьютере снимите галочку «Запомнить» — ключ сотрётся, когда браузер закроется.'),
 ]
 items = '\n'.join(f'      <details>\n        <summary>{q}</summary>\n        <p>{a}</p>\n      </details>' for q, a in QA)

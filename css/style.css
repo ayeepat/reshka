@@ -289,6 +289,11 @@ main, .band, .foot { position: relative; z-index: 1; }
 }
 @keyframes nudge-up { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-4px); } 90% { transform: translateY(0); } }
 
+/* on a phone (home hero, install): Reshka runs on a computer, so send the link there */
+.phone-note { display: grid; gap: var(--s4); margin-top: var(--s6); padding: var(--s5); border: 1px solid var(--line-hi); background: var(--ink-1); }
+.phone-note p { color: var(--paper); }
+.phone-note .btn { justify-self: start; }
+
 /* ───────────── home: watch the recording ───────────── */
 
 .watch-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s8); align-items: center; }
@@ -588,9 +593,6 @@ main, .band, .foot { position: relative; z-index: 1; }
 
 /* ───────────── install ───────────── */
 
-.phone-note { display: grid; gap: var(--s4); margin-top: var(--s6); padding: var(--s5); border: 1px solid var(--line-hi); background: var(--ink-1); }
-.phone-note p { color: var(--paper); }
-.phone-note .btn { justify-self: start; }
 .seg-browser { margin-bottom: var(--s5); }
 .inst-steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 340px); gap: var(--s4) var(--s6); align-items: start; padding: var(--s6) 0; border-top: 1px solid var(--line); }
 .inst-steps li:last-child { border-bottom: 1px solid var(--line); }

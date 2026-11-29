@@ -8,7 +8,7 @@ import {RoomEnvironment} from 'three/addons/RoomEnvironment.js';
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const U = 1.9, GAP = .14, DEPTH = 1.78, HEIGHT = .95;
 const LAYOUT = [
-  {id: 'ctrl', label: isMac ? 'control' : 'Ctrl', w: 1.5, codes: ['ControlLeft', 'ControlRight', 'MetaLeft', 'MetaRight']},
+  {id: 'ctrl', label: isMac ? 'control' : 'Ctrl', w: 1.5, codes: ['ControlLeft', 'ControlRight']},
   {id: 'shift', label: 'Shift', w: 2.25, codes: ['ShiftLeft', 'ShiftRight']},
   {id: '8', label: '8', small: '*', w: 1, codes: ['Digit8', 'Numpad8']},
   {id: '9', label: '9', small: '(', w: 1, codes: ['Digit9', 'Numpad9'], accent: true},

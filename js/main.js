@@ -34,6 +34,19 @@ function say(text) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2800);
 }
 
+// ───── on a phone: Reshka runs on a computer, so offer to send the link there ─────
+if (matchMedia('(hover: none) and (max-width: 860px)').matches) {
+  for (const note of document.querySelectorAll('[data-send]')) {
+    note.hidden = false;
+    note.querySelector('button').addEventListener('click', async () => {
+      const url = location.href.split('#')[0];
+      if (navigator.share) { try { await navigator.share({title: document.title, url}); } catch {} return; }
+      try { await navigator.clipboard.writeText(url); say('Ссылка скопирована'); }
+      catch { say(url); }
+    });
+  }
+}
+
 // ───── home: the hero "?", a cube sculpture on a WebGL canvas behind the page ─────
 let hero = null;
 const heroArt = $('[data-glyph="hero"]');
@@ -134,11 +147,11 @@ function run(action) {
   if (hero && action === 'solve') hero.solve();
 }
 const kbds = name => document.querySelectorAll(`kbd[data-key="${name}"]`);
-const keyName = e => e.key === 'Control' || e.key === 'Meta' ? 'ctrl' : e.key === 'Shift' ? 'shift' : e.code === 'Digit9' ? '9' : e.code === 'Digit8' ? '8' : null;
+const keyName = e => e.key === 'Control' ? 'ctrl' : e.key === 'Shift' ? 'shift' : e.code === 'Digit9' ? '9' : e.code === 'Digit8' ? '8' : null;
 addEventListener('keydown', e => {
   const name = keyName(e);
   if (name) kbds(name).forEach(k => k.classList.add('is-down'));
-  if (e.repeat || !(e.ctrlKey || e.metaKey) || !e.shiftKey || e.altKey) return;
+  if (e.repeat || !e.ctrlKey || e.metaKey || !e.shiftKey || e.altKey) return;
   if (e.code === 'Digit9') { e.preventDefault(); keys?.play('9'); run('solve'); }
   if (e.code === 'Digit8') { e.preventDefault(); keys?.play('8'); run('toggle'); }
 });

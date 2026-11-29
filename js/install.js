@@ -1,5 +1,5 @@
-// Install page: Chrome / Yandex Browser tabs, the store link, and a "send it to yourself"
-// button for visitors who opened the page on a phone.
+// Install page: Chrome / Yandex Browser tabs and the store link. The "send it to yourself"
+// note for phones lives in main.js, shared with the home page.
 
 export function startInstall(say) {
   const tabs = [...document.querySelectorAll('.seg-browser [role="tab"]')];
@@ -27,16 +27,4 @@ export function startInstall(say) {
     if (store) { a.href = store; a.target = '_blank'; a.rel = 'noopener'; }
     else a.addEventListener('click', e => { e.preventDefault(); say('Страница в Chrome Web Store скоро откроется'); });
   }
-
-  const note = document.getElementById('phoneNote');
-  if (matchMedia('(hover: none) and (max-width: 860px)').matches) note.hidden = false;
-  document.getElementById('shareLink').addEventListener('click', async () => {
-    const url = location.href.split('#')[0];
-    if (navigator.share) {
-      try { await navigator.share({title: 'Установка Reshka', url}); } catch {}
-      return;
-    }
-    try { await navigator.clipboard.writeText(url); say('Ссылка скопирована'); }
-    catch { say(url); }
-  });
 }
